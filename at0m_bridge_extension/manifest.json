@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "at0m Bridge",
+  "version": "2.0.0",
+  "description": "Executor bridge between at0m/Burp and any chatbot frontend",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "http://localhost:1337/*",
+    "http://127.0.0.1:1337/*",
+    "<all_urls>"
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  }
+}
