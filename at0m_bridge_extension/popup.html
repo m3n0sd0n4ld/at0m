@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>at0m Bridge</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg0:    #0D1117; --bg1: #131922; --bg2: #1C2430; --bg3: #243040;
+      --border: #2E3D4F;
+      --accent: #00D4FF; --accent2: #007A99;
+      --green:  #10B981; --red: #FF1744; --yellow: #FFD700;
+      --text:   #E2E8F0; --muted: #64748B; --code: #7DD3FC;
+    }
+
+    body {
+      width: 360px; background: var(--bg0); color: var(--text);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+
+    header {
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px; display: flex; align-items: center; gap: 8px;
+    }
+    .logo      { font-size: 17px; font-weight: 700; color: var(--accent); }
+    .logo-sub  { font-size: 10px; color: var(--muted); }
+    .dot       { width: 8px; height: 8px; border-radius: 50%; background: var(--muted);
+                 margin-left: auto; transition: background .3s; flex-shrink:0; }
+    .dot.on    { background: var(--green);  box-shadow: 0 0 6px var(--green); }
+    .dot.err   { background: var(--red);    box-shadow: 0 0 6px var(--red); }
+    .dot.warn  { background: var(--yellow); }
+
+    section    { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .stitle    { font-size: 9px; font-weight: 600; color: var(--muted);
+                 text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+
+    .frow      { margin-bottom: 8px; }
+    label      { font-size: 10px; color: var(--muted); display: block; margin-bottom: 3px; }
+    .field-wrap{ display: flex; gap: 4px; }
+    input[type="text"] {
+      flex: 1; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 3px; color: var(--code); font-family: inherit;
+      font-size: 11px; padding: 5px 8px; outline: none;
+      transition: border-color .2s;
+    }
+    input[type="text"]:focus { border-color: var(--accent2); }
+    input[type="text"]::placeholder { color: #3a4a5a; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: none; border-radius: 3px; font-family: inherit;
+      font-size: 11px; font-weight: 600; padding: 5px 10px;
+      cursor: pointer; transition: filter .15s, transform .1s; white-space: nowrap;
+    }
+    .btn:active  { transform: scale(.97); }
+    .btn:hover   { filter: brightness(1.2); }
+    .btn:disabled{ opacity: .4; cursor: not-allowed; filter: none; }
+    .btn-pick    { background: var(--bg3); color: var(--accent);
+                   border: 1px solid var(--accent2); padding: 5px 8px; font-size: 10px; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-danger  { background: var(--red);   color: #fff; }
+    .btn-ghost   { background: var(--bg3);   color: var(--text);
+                   border: 1px solid var(--border); }
+    .btn-row     { display: flex; gap: 6px; }
+    #toggleBtn   { width: 100%; justify-content: center; padding: 9px; font-size: 12px; }
+
+    #connBadge {
+      display: inline-block; font-size: 9px; padding: 2px 7px;
+      border-radius: 10px; background: var(--bg3); color: var(--muted);
+      margin-left: 6px; transition: all .3s;
+    }
+    #connBadge.ok  { background: #0f3327; color: var(--green); }
+    #connBadge.err { background: #2d0a0a; color: var(--red); }
+
+    #log {
+      background: var(--bg0); border: 1px solid var(--border);
+      border-radius: 3px; padding: 6px 8px; height: 70px;
+      overflow-y: auto; font-size: 10px; line-height: 1.6;
+      color: var(--code); scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .l-err  { color: var(--red);    }
+    .l-warn { color: var(--yellow); }
+    .l-done { color: var(--green);  }
+    .l-ok   { color: var(--accent); }
+
+    .hint { font-size: 9px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo">at0m</span>
+  <span class="logo-sub">Bridge v2</span>
+  <div class="dot" id="dot"></div>
+</header>
+
+<section>
+  <div class="stitle">Burp :1337 <span id="connBadge">offline</span></div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" id="testBtn">⚡ Test</button>
+    <button class="btn btn-ghost" id="autoBtn">🔎 Auto-map</button>
+  </div>
+</section>
+
+<section>
+  <div class="stitle">Element Mapping — click ◎ to pick on page</div>
+
+  <div class="frow">
+    <label>① Chat input field</label>
+    <div class="field-wrap">
+      <input type="text" id="inputPath" placeholder="auto-detect or paste CSS selector">
+      <button class="btn btn-pick" data-field="inputPath" title="Pick on page">◎</button>
+    </div>
+  </div>
+
+  <div class="frow">
+    <label>② Send / Submit button <span class="hint" style="display:inline">(optional — fallback: Enter key)</span></label>
+    <div class="field-wrap">
+      <input type="text" id="submitPath" placeholder="optional">
+      <button class="btn btn-pick" data-field="submitPath" title="Pick on page">◎</button>
+    </div>
+  </div>
+
+  <div class="frow">
+    <label>③ LLM response container</label>
+    <div class="field-wrap">
+      <input type="text" id="responsePath" placeholder="auto-detect or paste CSS selector">
+      <button class="btn btn-pick" data-field="responsePath" title="Pick on page">◎</button>
+    </div>
+    <div class="hint">Leave blank to use built-in heuristics (ChatGPT, Claude, Gemini…)</div>
+  </div>
+
+  <div class="frow" style="margin-bottom:0">
+    <label>Optional pacing delay (ms, 0 = none)</label>
+    <input type="text" id="delayMs" value="0" style="width:80px">
+    <div class="hint">Sync is event-driven (no fixed delays). This is only an optional anti rate-limit pause between payloads.</div>
+  </div>
+</section>
+
+<section>
+  <div class="stitle">Bridge Control</div>
+  <button class="btn btn-primary" id="toggleBtn">▶  Start Bridge</button>
+</section>
+
+<section style="border-bottom:none">
+  <div class="stitle">Log</div>
+  <div id="log"><span style="color:var(--muted)">— idle —</span></div>
+</section>
+
+<script src="popup.js"></script>
+</body>
+</html>
