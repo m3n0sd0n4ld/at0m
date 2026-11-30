@@ -139,7 +139,7 @@ All configurations are stored in `~/.at0m_config.json` and can be edited through
 
 ### AI Provider Setup
 
-- **Provider**: Ollama, OpenAI, Claude, Gemini, Azure Foundry, Groq.
+- **Provider**: Ollama, OpenAI, Claude, Gemini, Azure Foundry, Groq, DeepSeek, OpenRouter, Mistral, xAI, Cerebras y Together AI.
 - **API URL**: Endpoint for the provider (e.g., `http://localhost:11434` for Ollama).
 - **API Key**: Required for cloud providers (leave blank for local Ollama).
 - **Model**: The model name (e.g., `qwen3.5:9b`, `gpt-4`, `claude-3-sonnet`).
