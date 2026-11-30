@@ -38,7 +38,7 @@
 - [Adaptive Payload Generation](#adaptive-payload-generation)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
-- [License](https://github.com/m3n0sd0n4ld/at0m?tab=GPL-3.0-1-ov-file)
+- [License](LICENSE)
 - [Credits](#credits)
 
 ---
