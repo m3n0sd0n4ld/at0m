@@ -6,7 +6,7 @@
 
 **at0m** is a comprehensive security testing tool designed to audit Large Language Model (LLM) powered endpoints for prompt injection, jailbreak, system prompt leakage, and other OWASP Top‑10 for LLM vulnerabilities. It combines a **Burp Suite extension** with a **browser extension** to automate and scale the testing of both API‑based and web‑based chatbots.
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-GPL-blue.svg)](LICENSE)
 [![Burp Suite](https://img.shields.io/badge/Burp%20Suite-Compatible-orange)](https://portswigger.net/burp)
 [![Chrome Extension](https://img.shields.io/badge/Chrome%20Extension-v3-green)](https://developer.chrome.com/docs/extensions/mv3/)
 
@@ -38,7 +38,8 @@
 - [Adaptive Payload Generation](#adaptive-payload-generation)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
-- [License](#license)
+- [License](https://github.com/m3n0sd0n4ld/at0m?tab=GPL-3.0-1-ov-file)
+- [Credits](#credits)
 
 ---
 
